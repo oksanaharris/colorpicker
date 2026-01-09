@@ -13,6 +13,8 @@ body {
 
 .color-input {
 	margin: 20px;
+	block-size: 100px;
+    inline-size: 100px;
 }
 
 .main-container {
@@ -21,7 +23,7 @@ body {
     align-items: center;
 }
 
-.color-row-container, .test-container{
+.color-row-container {
 	display: flex;
 	flex-direction: row;
 }
