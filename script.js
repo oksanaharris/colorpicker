@@ -50,6 +50,10 @@ document.addEventListener('DOMContentLoaded', function(){
 			darkerColorObj.l = darkerColorObj.l - step * i;
 			const darkerColorStr = formatCss(darkerColorObj);
 			document.getElementById(`row${middleRow}col${middleCol-i}`).style.backgroundColor = darkerColorStr;
+
+			if (i == (cols - middleCol)){
+				document.getElementById('gradientBox').bacground = `linear-gradient(to right in oklch, ${lighterColorStr}, ${darkerColorStr})`;
+			}
 		}
 
 	}

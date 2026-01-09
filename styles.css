@@ -23,6 +23,16 @@ body {
     align-items: center;
 }
 
+.gradient-container {
+	width: 808px;
+	height: 40px;
+	border-radius: 7px;
+	border: 1px solid lightgrey;
+	margin: auto;
+	margin-top: 20px;
+
+}
+
 .color-row-container {
 	display: flex;
 	flex-direction: row;
