@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
 	const { oklch, parse, formatCss, adjust } = culori;
 
-	const rows = 1;
+	const rows = 9;
 	const cols = 9;
 	let middleRow = 1;
 	let middleCol = 1;
@@ -35,27 +35,23 @@ document.addEventListener('DOMContentLoaded', function(){
 
 		const mainColor = hexcolor;
 		const mainColorObj = oklch(parse(mainColor));
-		const step = .1 * mainColorObj.l.toFixed(2);
 
-		const middleBox = document.getElementById(`row${middleRow}col${middleCol}`);
-		middleBox.style.backgroundColor = hexcolor;
+		const stepL = .1 * mainColorObj.l.toFixed(2);
+		const stepC = .2 * mainColorObj.c.toFixed(2);
 
-		for (let i = 1; i <= (cols - middleCol); i++){
-			const lighterColorObj = {...mainColorObj};
-			lighterColorObj.l = lighterColorObj.l + step * i;
-			const lighterColorStr = formatCss(lighterColorObj);
-			document.getElementById(`row${middleRow}col${middleCol+i}`).style.backgroundColor = lighterColorStr;
+		const lightnessMin = mainColorObj.l - stepL * (rows - middleRow);
+		const saturationMin = mainColorObj.c - stepC * (cols - middleCol);
 
-			const darkerColorObj = {...mainColorObj};
-			darkerColorObj.l = darkerColorObj.l - step * i;
-			const darkerColorStr = formatCss(darkerColorObj);
-			document.getElementById(`row${middleRow}col${middleCol-i}`).style.backgroundColor = darkerColorStr;
-
-			if (i == (cols - middleCol)){
-				document.getElementById('gradientBox').bacground = `linear-gradient(to right in oklch, ${lighterColorStr}, ${darkerColorStr})`;
+		for (let i = 1; i <= cols; i++){
+			const saturation = saturationMin + stepC * i;
+			for (let j = 1; j <= rows; j++){
+				const lightness = lightnessMin + stepL * j;
+				const colorObj = {c: saturation, h: mainColorObj.h, l: lightness, mode: "oklch"}
+				const colorStr = formatCss(colorObj);
+				document.getElementById(`row${j}col${i}`).style.backgroundColor = colorStr;
+				console.log('id ', `row${j}col${i}`, 'lightness ', lightness, ' saturation ', saturation);
 			}
 		}
-
 	}
 
 	createGrid(rows,cols);

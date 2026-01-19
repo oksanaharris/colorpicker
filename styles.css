@@ -24,12 +24,14 @@ body {
 }
 
 .gradient-container {
+
 	width: 808px;
 	height: 40px;
 	border-radius: 7px;
 	border: 1px solid lightgrey;
 	margin: auto;
 	margin-top: 20px;
+	display: none;
 
 }
 
@@ -43,7 +45,7 @@ body {
 	height: 70px;
 	border-radius: 7px;
 	border: 1px solid lightgrey;
-	margin: 10px;
+	margin: 5px;
 }
 
 .test {
